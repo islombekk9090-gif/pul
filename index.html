@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Tezkor valyuta konvertori va oylik byudjet kalkulyatori.">
+  <title>Pul — valyuta va byudjet kalkulyatori</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Pul bosh sahifa">
+        <span class="brand-mark" aria-hidden="true">₱</span>
+        <span>pul<span class="brand-period">.</span></span>
+      </a>
+      <span class="topbar-note"><span class="status-dot"></span> Kundalik hisob-kitoblaringiz uchun</span>
+      <button class="admin-open-button" id="open-admin" type="button">Admin panel <span aria-hidden="true">↗</span></button>
+    </header>
+
+    <div id="public-app">
+      <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">PULINGIZNI BOSHQARING</p>
+      <h1 id="page-title">Hisob-kitoblar <span>osonroq.</span></h1>
+      <p class="intro-copy">Valyutani tez konvertatsiya qiling va oylik byudjetingizni bir joyda rejalashtiring.</p>
+      </section>
+
+      <div class="dashboard">
+      <section class="panel converter-panel" aria-labelledby="converter-title">
+        <div class="panel-heading">
+          <div class="heading-icon purple-icon" aria-hidden="true">↗</div>
+          <div>
+            <p class="panel-kicker">TEZKOR HISOB</p>
+            <h2 id="converter-title">Valyuta konvertori</h2>
+          </div>
+        </div>
+
+        <label class="field-label" for="amount">Miqdor</label>
+        <div class="amount-field">
+          <input id="amount" type="number" min="0" step="any" value="100" inputmode="decimal" aria-label="Konvertatsiya qilinadigan miqdor">
+          <span class="amount-hint">Miqdorni kiriting</span>
+        </div>
+
+        <div class="currency-row">
+          <div class="currency-field">
+            <label class="field-label" for="from-currency">Dan</label>
+            <select id="from-currency" aria-label="Boshlang‘ich valyuta">
+              <option value="UZS">🇺🇿 &nbsp; UZS — So‘m</option>
+              <option value="USD" selected>🇺🇸 &nbsp; USD — Dollar</option>
+              <option value="EUR">🇪🇺 &nbsp; EUR — Yevro</option>
+              <option value="RUB">🇷🇺 &nbsp; RUB — Rubl</option>
+            </select>
+          </div>
+          <button class="swap-button" id="swap-currencies" type="button" aria-label="Valyutalarni almashtirish" title="Valyutalarni almashtirish">⇄</button>
+          <div class="currency-field">
+            <label class="field-label" for="to-currency">Ga</label>
+            <select id="to-currency" aria-label="Natija valyutasi">
+              <option value="UZS" selected>🇺🇿 &nbsp; UZS — So‘m</option>
+              <option value="USD">🇺🇸 &nbsp; USD — Dollar</option>
+              <option value="EUR">🇪🇺 &nbsp; EUR — Yevro</option>
+              <option value="RUB">🇷🇺 &nbsp; RUB — Rubl</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="result-box" aria-live="polite">
+          <p class="result-label">TAXMINIY NATIJA</p>
+          <p class="result-value" id="conversion-result">—</p>
+          <p class="result-detail" id="conversion-detail"></p>
+        </div>
+
+        <details class="rates-details">
+          <summary>Kurslarni sozlash</summary>
+          <p class="rates-note">1 birlik valyutaning so‘mdagi qiymati. Kurslar namunaviy, rasmiy kurs emas.</p>
+          <div class="rates-grid">
+            <label for="rate-usd">1 USD = <span><input id="rate-usd" type="number" min="0.000001" step="any" value="12900"> UZS</span></label>
+            <label for="rate-eur">1 EUR = <span><input id="rate-eur" type="number" min="0.000001" step="any" value="14000"> UZS</span></label>
+            <label for="rate-rub">1 RUB = <span><input id="rate-rub" type="number" min="0.000001" step="any" value="140"> UZS</span></label>
+          </div>
+        </details>
+      </section>
+
+      <section class="panel budget-panel" aria-labelledby="budget-title">
+        <div class="panel-heading">
+          <div class="heading-icon green-icon" aria-hidden="true">⌁</div>
+          <div>
+            <p class="panel-kicker">OYLIK REJA</p>
+            <h2 id="budget-title">Byudjet kalkulyatori</h2>
+          </div>
+        </div>
+
+        <label class="field-label" for="income">Oylik daromad</label>
+        <div class="money-input">
+          <input id="income" type="number" min="0" step="any" inputmode="decimal" placeholder="Masalan, 8 000 000">
+          <span>UZS</span>
+        </div>
+
+        <div class="expense-heading">
+          <span class="field-label">Oylik xarajatlar</span>
+          <span class="expense-count" id="expense-count">0 ta</span>
+        </div>
+        <div class="expense-list" id="expense-list" aria-live="polite"></div>
+        <button class="add-expense-button" id="add-expense" type="button"><span aria-hidden="true">+</span> Xarajat qo‘shish</button>
+
+        <div class="budget-summary">
+          <div class="summary-row">
+            <span>Jami xarajatlar</span>
+            <strong id="total-expenses">0 UZS</strong>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row balance-row">
+            <span id="balance-label">Qoladigan mablag‘</span>
+            <strong id="balance">0 UZS</strong>
+          </div>
+          <p class="budget-message" id="budget-message" aria-live="polite">Daromad va xarajatlarni kiriting — hisob avtomatik yangilanadi.</p>
+        </div>
+      </section>
+      </div>
+
+      <footer class="footer">
+        <span>Oddiy reja — xotirjam moliya.</span>
+        <span>Kurslarni o‘zingiz yangilab turing</span>
+      </footer>
+    </div>
+
+    <section class="admin-screen" id="admin-screen" hidden aria-labelledby="admin-title">
+      <div class="admin-login panel" id="admin-login">
+        <div class="panel-heading">
+          <div class="heading-icon purple-icon" aria-hidden="true">⌘</div>
+          <div>
+            <p class="panel-kicker">BOSHQARUV</p>
+            <h2 id="admin-title">Admin panelga kirish</h2>
+          </div>
+        </div>
+        <form id="admin-login-form">
+          <label class="field-label" for="admin-username">Login</label>
+          <input class="admin-input" id="admin-username" name="username" autocomplete="username" required>
+          <label class="field-label" for="admin-password">Parol</label>
+          <input class="admin-input" id="admin-password" name="password" type="password" autocomplete="current-password" required>
+          <p class="login-error" id="login-error" role="alert" hidden>Login yoki parol noto‘g‘ri.</p>
+          <button class="admin-primary-button login-submit" type="submit">Kirish <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="security-note">Demo eslatma: bu statik saytdagi kirish haqiqiy himoya emas. Login va parol kod ichida ko‘rinadi.</p>
+        <button class="text-button" id="cancel-admin" type="button">Bosh sahifaga qaytish</button>
+      </div>
+
+      <div class="admin-dashboard" id="admin-dashboard" hidden>
+        <div class="admin-page-heading">
+          <div>
+            <p class="eyebrow">PULNI BOSHQARISH</p>
+            <h1 id="admin-dashboard-title">Admin <span>paneli</span></h1>
+            <p class="intro-copy">Statistika va valyuta kurslarini boshqaring.</p>
+          </div>
+          <button class="text-button logout-button" id="admin-logout" type="button">Chiqish ↗</button>
+        </div>
+
+        <div class="admin-notice" role="note">
+          <strong>Demo rejim:</strong> tashriflar faqat shu brauzerda sanaladi. Grafik va ro‘yxatdagi odamlar namunaviy — real foydalanuvchilar emas. Barcha qurilmalardagi haqiqiy statistika uchun backend kerak.
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-icon purple-icon" aria-hidden="true">◉</span>
+            <span class="stat-label">Shu qurilmadagi tashriflar</span>
+            <strong id="local-visits">0</strong>
+            <span class="stat-caption">Brauzer xotirasida hisoblanadi</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon green-icon" aria-hidden="true">♙</span>
+            <span class="stat-label">Namunaviy foydalanuvchilar</span>
+            <strong id="sample-user-count">0</strong>
+            <span class="stat-caption">Haqiqiy ro‘yxatdan o‘tganlar emas</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon amber-icon" aria-hidden="true">↗</span>
+            <span class="stat-label">Bugungi tashriflar</span>
+            <strong id="today-visits">0</strong>
+            <span class="stat-caption">Faqat shu brauzerda</span>
+          </article>
+        </div>
+
+        <div class="admin-content-grid">
+          <section class="panel chart-panel" aria-labelledby="chart-title">
+            <div class="admin-section-heading">
+              <div>
+                <p class="panel-kicker">SO‘NGGI 7 KUN</p>
+                <h2 id="chart-title">Tashriflar statistikasi</h2>
+              </div>
+              <span class="sample-badge">Namunaviy grafik</span>
+            </div>
+            <div class="chart" role="img" aria-label="Oxirgi 7 kun uchun namunaviy tashriflar ustunli diagrammasi">
+              <div class="chart-y-labels" aria-hidden="true"><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span></div>
+              <div class="chart-plot">
+                <div class="chart-grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="chart-bars" id="chart-bars"></div>
+              </div>
+            </div>
+            <p class="chart-caption">Ko‘rgazmali ma’lumotlar, haqiqiy umumiy foydalanuvchi statistikasi emas.</p>
+          </section>
+
+          <section class="panel admin-rates-panel" aria-labelledby="admin-rates-title">
+            <div class="admin-section-heading">
+              <div>
+                <p class="panel-kicker">KONVERTOR SOZLAMALARI</p>
+                <h2 id="admin-rates-title">Valyuta kurslari</h2>
+              </div>
+              <span class="rates-status" id="rates-status">Saqlanmagan</span>
+            </div>
+            <p class="admin-help">1 birlik valyuta necha so‘m ekanini kiriting.</p>
+            <div class="admin-rate-fields rates-grid">
+              <label for="admin-rate-usd">1 USD = <span><input id="admin-rate-usd" type="number" min="0.000001" step="any"> UZS</span></label>
+              <label for="admin-rate-eur">1 EUR = <span><input id="admin-rate-eur" type="number" min="0.000001" step="any"> UZS</span></label>
+              <label for="admin-rate-rub">1 RUB = <span><input id="admin-rate-rub" type="number" min="0.000001" step="any"> UZS</span></label>
+            </div>
+            <button class="admin-primary-button save-rates-button" id="save-rates" type="button">Kurslarni saqlash <span aria-hidden="true">→</span></button>
+            <p class="admin-feedback" id="rates-feedback" aria-live="polite"></p>
+          </section>
+
+          <section class="panel users-panel" aria-labelledby="users-title">
+            <div class="admin-section-heading">
+              <div>
+                <p class="panel-kicker">DEMO RO‘YXAT</p>
+                <h2 id="users-title">Namunaviy foydalanuvchilar</h2>
+              </div>
+              <span class="sample-badge">Soxta ma’lumot</span>
+            </div>
+            <div class="users-table-wrap">
+              <table class="users-table">
+                <thead><tr><th>Foydalanuvchi</th><th>Shahar</th><th>Holati</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="avatar avatar-purple">MA</span> Malika A.</td><td>Toshkent</td><td><span class="user-status">Demo</span></td></tr>
+                  <tr><td><span class="avatar avatar-green">AB</span> Azizbek B.</td><td>Samarqand</td><td><span class="user-status">Demo</span></td></tr>
+                  <tr><td><span class="avatar avatar-orange">DN</span> Dilnoza N.</td><td>Andijon</td><td><span class="user-status">Demo</span></td></tr>
+                  <tr><td><span class="avatar avatar-blue">SR</span> Sardor R.</td><td>Buxoro</td><td><span class="user-status">Demo</span></td></tr>
+                  <tr><td><span class="avatar avatar-pink">ZM</span> Zilola M.</td><td>Farg‘ona</td><td><span class="user-status">Demo</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
